@@ -14,7 +14,7 @@ typedef struct {
     time_t waktuMasuk;
 } Kendaraan;
 
-// Data tiap jenis kendaraan (indeks 1 = motor, 2 = mobil, 3 = truck)
+// ini Data tiap jenis (awal nya nol in gas, biar indek mulai dari 1) kendaraan indeks 1 = motor, 2 = mobil, 3 = truck
 const char  *namaJenis[]  = {"", "Motor", "Mobil", "Truck"};
 const int    kapasitas[]  = {0, 10, 5, 0};
 const double tarifDasar[] = {0, 5000, 10000, 20000};
@@ -24,9 +24,9 @@ const double diskonMaks[] = {0, 0.20, 0.20, 0.10};
 
 Kendaraan data[MAX_DATA];
 int jumlahData = 0;
-int slotTerisi[3][11] = {0};   // [jenis][nomor slot]
+int slotTerisi[3][11] = {0};   
 
-// Membaca angka dengan validasi agar program tidak macet
+// angka valid bukan huruf gas
 int bacaInt() {
     int x, c;
     while (scanf("%d", &x) != 1) {
@@ -47,7 +47,7 @@ int platValid(const char p[]) {
     return p[i] == '\0' && awal <= 3 && angka >= 1 && angka <= 4 && akhir <= 3;
 }
 
-// Membaca plat, ubah ke huruf besar, lalu validasi (1 = valid)
+
 int bacaPlat(char plat[]) {
     scanf(" %19s", plat);
     for (int i = 0; plat[i]; i++)
@@ -60,7 +60,7 @@ int bacaPlat(char plat[]) {
     return 1;
 }
 
-// Linear Search berdasarkan nomor plat
+// ni seraching pake plat yak
 int cariKendaraan(const char plat[]) {
     for (int i = 0; i < jumlahData; i++)
         if (strcmp(data[i].plat, plat) == 0)
@@ -75,7 +75,7 @@ void tampilData(const Kendaraan *k) {
     printf("Waktu masuk: %s", ctime(&k->waktuMasuk));
 }
 
-// Mencetak tiket parkir dengan barcode (simulasi tampilan)
+// Mni kartu parkir nya 
 void cetakTiket(const Kendaraan *k) {
     // Kode tiket 5 digit dari plat dan waktu masuk
     unsigned long h = (unsigned long)k->waktuMasuk;
@@ -94,7 +94,7 @@ void cetakTiket(const Kendaraan *k) {
     printf("Masuk : %s", ctime(&k->waktuMasuk));
     printf("Kode  : %s\n\n", kode);
 
-    // Barcode: tiap digit = 4 bit, bit 1 = batang tebal, bit 0 = batang tipis
+    // kalok gak bisa barcode, akalain aja pake simbol
     for (int baris = 0; baris < 3; baris++) {
         printf(" ");
         for (int d = 0; d < 5; d++)
@@ -183,7 +183,7 @@ void tampilkanKendaraan() {
     }
 }
 
-// Biaya = durasi/24 x tarif, dikurangi diskon (maksimal sesuai jenis)
+// Biaya = durasi/24 x tarif, dikurangi diskon (maksimal sesuai jenis) pake itu aja yak
 double hitungBiaya(int jenis, double durasi) {
     double diskon = (int)(durasi / periodeJam[jenis]) * diskonPer[jenis];
     if (diskon > diskonMaks[jenis]) diskon = diskonMaks[jenis];
@@ -212,7 +212,7 @@ void kendaraanKeluar() {
 
     if (k.jenis != TRUCK) slotTerisi[k.jenis][k.slot] = 0;   // bebaskan slot
 
-    for (int i = pos; i < jumlahData - 1; i++)               // hapus data aktif
+    for (int i = pos; i < jumlahData - 1; i++)               // hapus data aktif, ini jangan ko apa apain
         data[i] = data[i + 1];
     jumlahData--;
 
